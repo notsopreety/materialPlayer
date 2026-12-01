@@ -9,6 +9,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 DesktopPluginComponent {
     id: root
@@ -324,7 +325,7 @@ DesktopPluginComponent {
                         visible: root.artDownloaded && root.artFilePath !== ""
                     }
 
-                    DankIcon {
+                    DIcon {
                         anchors.centerIn: parent
                         name: "music_note"
                         size: Math.min(parent.width * 0.4, 42)
@@ -391,7 +392,7 @@ DesktopPluginComponent {
                                 radius: implicitWidth / 2
                                 color: root.showLyrics ? root.activeAccentColor : "transparent"
 
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: "lyrics"
                                     size: Math.max(14, Math.min(parent.width * 0.55, 18))
@@ -417,7 +418,7 @@ DesktopPluginComponent {
                                 animated: root.cookieRotation && (root.activePlayer ? root.activePlayer.isPlaying : false)
                                 rotateSpeed: root.cookieRotateSpeed
 
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: (root.activePlayer && root.activePlayer.isPlaying) ? "pause" : "play_arrow"
                                     size: Math.max(18, Math.min(parent.width * 0.5, 24))
@@ -440,7 +441,7 @@ DesktopPluginComponent {
                                 radius: implicitWidth / 2
                                 color: "transparent"
 
-                                DankIcon {
+                                DIcon {
                                     anchors.centerIn: parent
                                     name: "skip_next"
                                     size: Math.max(14, Math.min(parent.width * 0.55, 18))
@@ -495,7 +496,7 @@ DesktopPluginComponent {
                     visible: root.lyricsStatus !== "ok"
                     spacing: 8
 
-                    DankIcon {
+                    DIcon {
                         Layout.alignment: Qt.AlignHCenter
                         name: root.lyricsStatus === "loading" ? "sync" : "lyrics"
                         size: 28
